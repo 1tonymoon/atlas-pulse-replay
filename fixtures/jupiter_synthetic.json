@@ -1,0 +1,694 @@
+{
+  "schema_version": 1,
+  "description": "Original synthetic examples shaped like documented Jupiter quote-only payloads; no live captures or real mint/wallet addresses.",
+  "cases": [
+    {
+      "id": "v2-normal",
+      "capture": {
+        "format": "jupiter-v2-order",
+        "http_status": 200,
+        "request": {
+          "inputMint": "DEMO-A",
+          "outputMint": "DEMO-B",
+          "amount": "1000000"
+        },
+        "response": {
+          "inputMint": "DEMO-A",
+          "outputMint": "DEMO-B",
+          "inAmount": "1000000",
+          "outAmount": "2000000",
+          "otherAmountThreshold": "1980000",
+          "swapMode": "ExactIn",
+          "priceImpact": -0.1,
+          "routePlan": [
+            {
+              "swapInfo": {
+                "inputMint": "DEMO-A",
+                "outputMint": "DEMO-B"
+              },
+              "percent": 100
+            }
+          ],
+          "transaction": null,
+          "taker": null
+        },
+        "quote_received_ms": 1700000000000,
+        "evaluated_ms": 1700000001000,
+        "reference_output_amount": "2000000"
+      },
+      "expected": {
+        "findings": [
+          "PASS"
+        ],
+        "not_checked": [
+          "SLOT_FRESHNESS",
+          "EXPIRY"
+        ],
+        "impact_bps": "10.0"
+      }
+    },
+    {
+      "id": "v2-impact-over-limit",
+      "capture": {
+        "format": "jupiter-v2-order",
+        "http_status": 200,
+        "request": {
+          "inputMint": "DEMO-A",
+          "outputMint": "DEMO-B",
+          "amount": "1000000"
+        },
+        "response": {
+          "inputMint": "DEMO-A",
+          "outputMint": "DEMO-B",
+          "inAmount": "1000000",
+          "outAmount": "2000000",
+          "otherAmountThreshold": "1980000",
+          "swapMode": "ExactIn",
+          "priceImpact": -1.01,
+          "routePlan": [
+            {
+              "swapInfo": {
+                "inputMint": "DEMO-A",
+                "outputMint": "DEMO-B"
+              },
+              "percent": 100
+            }
+          ],
+          "transaction": null,
+          "taker": null
+        },
+        "quote_received_ms": 1700000000000,
+        "evaluated_ms": 1700000001000,
+        "reference_output_amount": "2000000"
+      },
+      "expected": {
+        "findings": [
+          "HIGH_PRICE_IMPACT"
+        ],
+        "not_checked": [
+          "SLOT_FRESHNESS",
+          "EXPIRY"
+        ],
+        "impact_bps": "101.00"
+      }
+    },
+    {
+      "id": "v2-empty-route",
+      "capture": {
+        "format": "jupiter-v2-order",
+        "http_status": 200,
+        "request": {
+          "inputMint": "DEMO-A",
+          "outputMint": "DEMO-B",
+          "amount": "1000000"
+        },
+        "response": {
+          "inputMint": "DEMO-A",
+          "outputMint": "DEMO-B",
+          "inAmount": "1000000",
+          "outAmount": "2000000",
+          "otherAmountThreshold": "1980000",
+          "swapMode": "ExactIn",
+          "priceImpact": -0.1,
+          "routePlan": [],
+          "transaction": null,
+          "taker": null
+        },
+        "quote_received_ms": 1700000000000,
+        "evaluated_ms": 1700000001000,
+        "reference_output_amount": "2000000"
+      },
+      "expected": {
+        "findings": [
+          "EMPTY_ROUTE_PLAN"
+        ],
+        "not_checked": [
+          "SLOT_FRESHNESS",
+          "EXPIRY"
+        ]
+      }
+    },
+    {
+      "id": "v2-stale",
+      "capture": {
+        "format": "jupiter-v2-order",
+        "http_status": 200,
+        "request": {
+          "inputMint": "DEMO-A",
+          "outputMint": "DEMO-B",
+          "amount": "1000000"
+        },
+        "response": {
+          "inputMint": "DEMO-A",
+          "outputMint": "DEMO-B",
+          "inAmount": "1000000",
+          "outAmount": "2000000",
+          "otherAmountThreshold": "1980000",
+          "swapMode": "ExactIn",
+          "priceImpact": -0.1,
+          "routePlan": [
+            {
+              "swapInfo": {
+                "inputMint": "DEMO-A",
+                "outputMint": "DEMO-B"
+              },
+              "percent": 100
+            }
+          ],
+          "transaction": null,
+          "taker": null
+        },
+        "quote_received_ms": 1700000000000,
+        "evaluated_ms": 1700000005001,
+        "reference_output_amount": "2000000"
+      },
+      "expected": {
+        "findings": [
+          "STALE_QUOTE"
+        ],
+        "not_checked": [
+          "SLOT_FRESHNESS",
+          "EXPIRY"
+        ]
+      }
+    },
+    {
+      "id": "v2-missing-reference",
+      "capture": {
+        "format": "jupiter-v2-order",
+        "http_status": 200,
+        "request": {
+          "inputMint": "DEMO-A",
+          "outputMint": "DEMO-B",
+          "amount": "1000000"
+        },
+        "response": {
+          "inputMint": "DEMO-A",
+          "outputMint": "DEMO-B",
+          "inAmount": "1000000",
+          "outAmount": "2000000",
+          "otherAmountThreshold": "1980000",
+          "swapMode": "ExactIn",
+          "priceImpact": -0.1,
+          "routePlan": [
+            {
+              "swapInfo": {
+                "inputMint": "DEMO-A",
+                "outputMint": "DEMO-B"
+              },
+              "percent": 100
+            }
+          ],
+          "transaction": null,
+          "taker": null
+        },
+        "quote_received_ms": 1700000000000,
+        "evaluated_ms": 1700000001000,
+        "reference_output_amount": null
+      },
+      "expected": {
+        "findings": [
+          "PASS"
+        ],
+        "not_checked": [
+          "SLOT_FRESHNESS",
+          "REFERENCE_DIVERGENCE",
+          "EXPIRY"
+        ]
+      }
+    },
+    {
+      "id": "v2-mismatch",
+      "capture": {
+        "format": "jupiter-v2-order",
+        "http_status": 200,
+        "request": {
+          "inputMint": "DEMO-A",
+          "outputMint": "DEMO-B",
+          "amount": "1000000"
+        },
+        "response": {
+          "inputMint": "DEMO-C",
+          "outputMint": "DEMO-B",
+          "inAmount": "999",
+          "outAmount": "2000000",
+          "otherAmountThreshold": "1980000",
+          "swapMode": "ExactIn",
+          "priceImpact": -0.1,
+          "routePlan": [
+            {
+              "swapInfo": {
+                "inputMint": "DEMO-A",
+                "outputMint": "DEMO-B"
+              },
+              "percent": 100
+            }
+          ],
+          "transaction": null,
+          "taker": null
+        },
+        "quote_received_ms": 1700000000000,
+        "evaluated_ms": 1700000001000,
+        "reference_output_amount": "2000000"
+      },
+      "expected": {
+        "findings": [
+          "ASSET_MISMATCH",
+          "AMOUNT_MISMATCH"
+        ],
+        "not_checked": [
+          "SLOT_FRESHNESS",
+          "EXPIRY"
+        ]
+      }
+    },
+    {
+      "id": "v2-divergence",
+      "capture": {
+        "format": "jupiter-v2-order",
+        "http_status": 200,
+        "request": {
+          "inputMint": "DEMO-A",
+          "outputMint": "DEMO-B",
+          "amount": "1000000"
+        },
+        "response": {
+          "inputMint": "DEMO-A",
+          "outputMint": "DEMO-B",
+          "inAmount": "1000000",
+          "outAmount": "2010001",
+          "otherAmountThreshold": "1980000",
+          "swapMode": "ExactIn",
+          "priceImpact": -0.1,
+          "routePlan": [
+            {
+              "swapInfo": {
+                "inputMint": "DEMO-A",
+                "outputMint": "DEMO-B"
+              },
+              "percent": 100
+            }
+          ],
+          "transaction": null,
+          "taker": null
+        },
+        "quote_received_ms": 1700000000000,
+        "evaluated_ms": 1700000001000,
+        "reference_output_amount": "2000000"
+      },
+      "expected": {
+        "findings": [
+          "PRICE_DIVERGENCE"
+        ],
+        "not_checked": [
+          "SLOT_FRESHNESS",
+          "EXPIRY"
+        ]
+      }
+    },
+    {
+      "id": "v2-invalid-threshold",
+      "capture": {
+        "format": "jupiter-v2-order",
+        "http_status": 200,
+        "request": {
+          "inputMint": "DEMO-A",
+          "outputMint": "DEMO-B",
+          "amount": "1000000"
+        },
+        "response": {
+          "inputMint": "DEMO-A",
+          "outputMint": "DEMO-B",
+          "inAmount": "1000000",
+          "outAmount": "2000000",
+          "otherAmountThreshold": "3000000",
+          "swapMode": "ExactIn",
+          "priceImpact": -0.1,
+          "routePlan": [
+            {
+              "swapInfo": {
+                "inputMint": "DEMO-A",
+                "outputMint": "DEMO-B"
+              },
+              "percent": 100
+            }
+          ],
+          "transaction": null,
+          "taker": null
+        },
+        "quote_received_ms": 1700000000000,
+        "evaluated_ms": 1700000001000,
+        "reference_output_amount": "2000000"
+      },
+      "expected": {
+        "findings": [
+          "INVALID_INPUT"
+        ],
+        "not_checked": []
+      }
+    },
+    {
+      "id": "v2-429",
+      "capture": {
+        "format": "jupiter-v2-order",
+        "http_status": 429,
+        "request": {
+          "inputMint": "DEMO-A",
+          "outputMint": "DEMO-B",
+          "amount": "1000000"
+        },
+        "response": {
+          "inputMint": "DEMO-A",
+          "outputMint": "DEMO-B",
+          "inAmount": "1000000",
+          "outAmount": "2000000",
+          "otherAmountThreshold": "1980000",
+          "swapMode": "ExactIn",
+          "priceImpact": -0.1,
+          "routePlan": [
+            {
+              "swapInfo": {
+                "inputMint": "DEMO-A",
+                "outputMint": "DEMO-B"
+              },
+              "percent": 100
+            }
+          ],
+          "transaction": null,
+          "taker": null
+        },
+        "quote_received_ms": 1700000000000,
+        "evaluated_ms": 1700000001000,
+        "reference_output_amount": "2000000"
+      },
+      "expected": {
+        "findings": [
+          "RATE_LIMITED"
+        ],
+        "not_checked": []
+      }
+    },
+    {
+      "id": "v2-timeout",
+      "capture": {
+        "format": "jupiter-v2-order",
+        "http_status": 200,
+        "request": {
+          "inputMint": "DEMO-A",
+          "outputMint": "DEMO-B",
+          "amount": "1000000"
+        },
+        "response": {
+          "inputMint": "DEMO-A",
+          "outputMint": "DEMO-B",
+          "inAmount": "1000000",
+          "outAmount": "2000000",
+          "otherAmountThreshold": "1980000",
+          "swapMode": "ExactIn",
+          "priceImpact": -0.1,
+          "routePlan": [
+            {
+              "swapInfo": {
+                "inputMint": "DEMO-A",
+                "outputMint": "DEMO-B"
+              },
+              "percent": 100
+            }
+          ],
+          "transaction": null,
+          "taker": null
+        },
+        "quote_received_ms": 1700000000000,
+        "evaluated_ms": 1700000001000,
+        "reference_output_amount": "2000000",
+        "transport": "timeout"
+      },
+      "expected": {
+        "findings": [
+          "TIMEOUT"
+        ],
+        "not_checked": []
+      }
+    },
+    {
+      "id": "v2-upstream-error",
+      "capture": {
+        "format": "jupiter-v2-order",
+        "http_status": 503,
+        "request": {
+          "inputMint": "DEMO-A",
+          "outputMint": "DEMO-B",
+          "amount": "1000000"
+        },
+        "response": {
+          "inputMint": "DEMO-A",
+          "outputMint": "DEMO-B",
+          "inAmount": "1000000",
+          "outAmount": "2000000",
+          "otherAmountThreshold": "1980000",
+          "swapMode": "ExactIn",
+          "priceImpact": -0.1,
+          "routePlan": [
+            {
+              "swapInfo": {
+                "inputMint": "DEMO-A",
+                "outputMint": "DEMO-B"
+              },
+              "percent": 100
+            }
+          ],
+          "transaction": null,
+          "taker": null
+        },
+        "quote_received_ms": 1700000000000,
+        "evaluated_ms": 1700000001000,
+        "reference_output_amount": "2000000"
+      },
+      "expected": {
+        "findings": [
+          "UPSTREAM_ERROR"
+        ],
+        "not_checked": []
+      }
+    },
+    {
+      "id": "v2-error-body",
+      "capture": {
+        "format": "jupiter-v2-order",
+        "http_status": 200,
+        "request": {
+          "inputMint": "DEMO-A",
+          "outputMint": "DEMO-B",
+          "amount": "1000000"
+        },
+        "response": {
+          "inputMint": "DEMO-A",
+          "outputMint": "DEMO-B",
+          "inAmount": "1000000",
+          "outAmount": "2000000",
+          "otherAmountThreshold": "1980000",
+          "swapMode": "ExactIn",
+          "priceImpact": -0.1,
+          "routePlan": [
+            {
+              "swapInfo": {
+                "inputMint": "DEMO-A",
+                "outputMint": "DEMO-B"
+              },
+              "percent": 100
+            }
+          ],
+          "transaction": null,
+          "taker": null,
+          "error": "synthetic error"
+        },
+        "quote_received_ms": 1700000000000,
+        "evaluated_ms": 1700000001000,
+        "reference_output_amount": "2000000"
+      },
+      "expected": {
+        "findings": [
+          "UPSTREAM_ERROR"
+        ],
+        "not_checked": []
+      }
+    },
+    {
+      "id": "v2-reject-transaction",
+      "capture": {
+        "format": "jupiter-v2-order",
+        "http_status": 200,
+        "request": {
+          "inputMint": "DEMO-A",
+          "outputMint": "DEMO-B",
+          "amount": "1000000"
+        },
+        "response": {
+          "inputMint": "DEMO-A",
+          "outputMint": "DEMO-B",
+          "inAmount": "1000000",
+          "outAmount": "2000000",
+          "otherAmountThreshold": "1980000",
+          "swapMode": "ExactIn",
+          "priceImpact": -0.1,
+          "routePlan": [
+            {
+              "swapInfo": {
+                "inputMint": "DEMO-A",
+                "outputMint": "DEMO-B"
+              },
+              "percent": 100
+            }
+          ],
+          "transaction": "SYNTHETIC-NON-TRANSACTION",
+          "taker": null
+        },
+        "quote_received_ms": 1700000000000,
+        "evaluated_ms": 1700000001000,
+        "reference_output_amount": "2000000"
+      },
+      "expected": {
+        "findings": [
+          "NON_QUOTE_PAYLOAD"
+        ],
+        "not_checked": []
+      }
+    },
+    {
+      "id": "v2-expired",
+      "capture": {
+        "format": "jupiter-v2-order",
+        "http_status": 200,
+        "request": {
+          "inputMint": "DEMO-A",
+          "outputMint": "DEMO-B",
+          "amount": "1000000"
+        },
+        "response": {
+          "inputMint": "DEMO-A",
+          "outputMint": "DEMO-B",
+          "inAmount": "1000000",
+          "outAmount": "2000000",
+          "otherAmountThreshold": "1980000",
+          "swapMode": "ExactIn",
+          "priceImpact": -0.1,
+          "routePlan": [
+            {
+              "swapInfo": {
+                "inputMint": "DEMO-A",
+                "outputMint": "DEMO-B"
+              },
+              "percent": 100
+            }
+          ],
+          "transaction": null,
+          "taker": null,
+          "expireAt": "2023-11-14T22:13:20Z"
+        },
+        "quote_received_ms": 1700000000000,
+        "evaluated_ms": 1700000001000,
+        "reference_output_amount": "2000000"
+      },
+      "expected": {
+        "findings": [
+          "QUOTE_EXPIRED"
+        ],
+        "not_checked": [
+          "SLOT_FRESHNESS"
+        ]
+      }
+    },
+    {
+      "id": "v1-legacy-impact",
+      "capture": {
+        "format": "jupiter-v1-quote",
+        "http_status": 200,
+        "request": {
+          "inputMint": "DEMO-A",
+          "outputMint": "DEMO-B",
+          "amount": "1000000"
+        },
+        "response": {
+          "inputMint": "DEMO-A",
+          "outputMint": "DEMO-B",
+          "inAmount": "1000000",
+          "outAmount": "2000000",
+          "otherAmountThreshold": "1980000",
+          "swapMode": "ExactIn",
+          "routePlan": [
+            {
+              "swapInfo": {
+                "inputMint": "DEMO-A",
+                "outputMint": "DEMO-B"
+              },
+              "percent": 100
+            }
+          ],
+          "transaction": null,
+          "taker": null,
+          "priceImpactPct": "0.0101",
+          "contextSlot": 119
+        },
+        "quote_received_ms": 1700000000000,
+        "evaluated_ms": 1700000001000,
+        "reference_output_amount": "2000000",
+        "observed_slot": 120
+      },
+      "expected": {
+        "findings": [
+          "HIGH_PRICE_IMPACT"
+        ],
+        "not_checked": [
+          "EXPIRY"
+        ],
+        "impact_bps": "101.0000"
+      }
+    },
+    {
+      "id": "v1-stale-slot",
+      "capture": {
+        "format": "jupiter-v1-quote",
+        "http_status": 200,
+        "request": {
+          "inputMint": "DEMO-A",
+          "outputMint": "DEMO-B",
+          "amount": "1000000"
+        },
+        "response": {
+          "inputMint": "DEMO-A",
+          "outputMint": "DEMO-B",
+          "inAmount": "1000000",
+          "outAmount": "2000000",
+          "otherAmountThreshold": "1980000",
+          "swapMode": "ExactIn",
+          "routePlan": [
+            {
+              "swapInfo": {
+                "inputMint": "DEMO-A",
+                "outputMint": "DEMO-B"
+              },
+              "percent": 100
+            }
+          ],
+          "transaction": null,
+          "taker": null,
+          "priceImpactPct": "0.001",
+          "contextSlot": 99
+        },
+        "quote_received_ms": 1700000000000,
+        "evaluated_ms": 1700000001000,
+        "reference_output_amount": "2000000",
+        "observed_slot": 120
+      },
+      "expected": {
+        "findings": [
+          "STALE_SLOT"
+        ],
+        "not_checked": [
+          "EXPIRY"
+        ],
+        "impact_bps": "10.000"
+      }
+    }
+  ]
+}
