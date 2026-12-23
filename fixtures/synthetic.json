@@ -1,0 +1,469 @@
+{
+  "schema_version": 1,
+  "description": "Synthetic observations only. No live data, keys, real asset addresses, or proprietary strategy rules.",
+  "cases": [
+    {
+      "id": "fresh",
+      "observation": {
+        "status": "ok",
+        "input_asset": "DEMO-A",
+        "output_asset": "DEMO-B",
+        "quoted_input_asset": "DEMO-A",
+        "quoted_output_asset": "DEMO-B",
+        "observed_ms": 10000,
+        "quote_ms": 9000,
+        "observed_slot": 1000,
+        "quote_slot": 998,
+        "input_amount": 1000000,
+        "quoted_input_amount": 1000000,
+        "output_amount": 2000000,
+        "min_output_amount": 1980000,
+        "impact_bps": "10",
+        "reference_output_amount": "2000000"
+      },
+      "expected": [
+        "PASS"
+      ]
+    },
+    {
+      "id": "age-boundary",
+      "observation": {
+        "status": "ok",
+        "input_asset": "DEMO-A",
+        "output_asset": "DEMO-B",
+        "quoted_input_asset": "DEMO-A",
+        "quoted_output_asset": "DEMO-B",
+        "observed_ms": 10000,
+        "quote_ms": 5000,
+        "observed_slot": 1000,
+        "quote_slot": 998,
+        "input_amount": 1000000,
+        "quoted_input_amount": 1000000,
+        "output_amount": 2000000,
+        "min_output_amount": 1980000,
+        "impact_bps": "10",
+        "reference_output_amount": "2000000"
+      },
+      "expected": [
+        "PASS"
+      ]
+    },
+    {
+      "id": "stale-age",
+      "observation": {
+        "status": "ok",
+        "input_asset": "DEMO-A",
+        "output_asset": "DEMO-B",
+        "quoted_input_asset": "DEMO-A",
+        "quoted_output_asset": "DEMO-B",
+        "observed_ms": 10000,
+        "quote_ms": 4999,
+        "observed_slot": 1000,
+        "quote_slot": 998,
+        "input_amount": 1000000,
+        "quoted_input_amount": 1000000,
+        "output_amount": 2000000,
+        "min_output_amount": 1980000,
+        "impact_bps": "10",
+        "reference_output_amount": "2000000"
+      },
+      "expected": [
+        "STALE_QUOTE"
+      ]
+    },
+    {
+      "id": "future-time",
+      "observation": {
+        "status": "ok",
+        "input_asset": "DEMO-A",
+        "output_asset": "DEMO-B",
+        "quoted_input_asset": "DEMO-A",
+        "quoted_output_asset": "DEMO-B",
+        "observed_ms": 10000,
+        "quote_ms": 10001,
+        "observed_slot": 1000,
+        "quote_slot": 998,
+        "input_amount": 1000000,
+        "quoted_input_amount": 1000000,
+        "output_amount": 2000000,
+        "min_output_amount": 1980000,
+        "impact_bps": "10",
+        "reference_output_amount": "2000000"
+      },
+      "expected": [
+        "FUTURE_TIMESTAMP"
+      ]
+    },
+    {
+      "id": "slot-boundary",
+      "observation": {
+        "status": "ok",
+        "input_asset": "DEMO-A",
+        "output_asset": "DEMO-B",
+        "quoted_input_asset": "DEMO-A",
+        "quoted_output_asset": "DEMO-B",
+        "observed_ms": 10000,
+        "quote_ms": 9000,
+        "observed_slot": 1000,
+        "quote_slot": 980,
+        "input_amount": 1000000,
+        "quoted_input_amount": 1000000,
+        "output_amount": 2000000,
+        "min_output_amount": 1980000,
+        "impact_bps": "10",
+        "reference_output_amount": "2000000"
+      },
+      "expected": [
+        "PASS"
+      ]
+    },
+    {
+      "id": "stale-slot",
+      "observation": {
+        "status": "ok",
+        "input_asset": "DEMO-A",
+        "output_asset": "DEMO-B",
+        "quoted_input_asset": "DEMO-A",
+        "quoted_output_asset": "DEMO-B",
+        "observed_ms": 10000,
+        "quote_ms": 9000,
+        "observed_slot": 1000,
+        "quote_slot": 979,
+        "input_amount": 1000000,
+        "quoted_input_amount": 1000000,
+        "output_amount": 2000000,
+        "min_output_amount": 1980000,
+        "impact_bps": "10",
+        "reference_output_amount": "2000000"
+      },
+      "expected": [
+        "STALE_SLOT"
+      ]
+    },
+    {
+      "id": "future-slot",
+      "observation": {
+        "status": "ok",
+        "input_asset": "DEMO-A",
+        "output_asset": "DEMO-B",
+        "quoted_input_asset": "DEMO-A",
+        "quoted_output_asset": "DEMO-B",
+        "observed_ms": 10000,
+        "quote_ms": 9000,
+        "observed_slot": 1000,
+        "quote_slot": 1001,
+        "input_amount": 1000000,
+        "quoted_input_amount": 1000000,
+        "output_amount": 2000000,
+        "min_output_amount": 1980000,
+        "impact_bps": "10",
+        "reference_output_amount": "2000000"
+      },
+      "expected": [
+        "FUTURE_SLOT"
+      ]
+    },
+    {
+      "id": "impact-boundary",
+      "observation": {
+        "status": "ok",
+        "input_asset": "DEMO-A",
+        "output_asset": "DEMO-B",
+        "quoted_input_asset": "DEMO-A",
+        "quoted_output_asset": "DEMO-B",
+        "observed_ms": 10000,
+        "quote_ms": 9000,
+        "observed_slot": 1000,
+        "quote_slot": 998,
+        "input_amount": 1000000,
+        "quoted_input_amount": 1000000,
+        "output_amount": 2000000,
+        "min_output_amount": 1980000,
+        "impact_bps": "100",
+        "reference_output_amount": "2000000"
+      },
+      "expected": [
+        "PASS"
+      ]
+    },
+    {
+      "id": "high-impact",
+      "observation": {
+        "status": "ok",
+        "input_asset": "DEMO-A",
+        "output_asset": "DEMO-B",
+        "quoted_input_asset": "DEMO-A",
+        "quoted_output_asset": "DEMO-B",
+        "observed_ms": 10000,
+        "quote_ms": 9000,
+        "observed_slot": 1000,
+        "quote_slot": 998,
+        "input_amount": 1000000,
+        "quoted_input_amount": 1000000,
+        "output_amount": 2000000,
+        "min_output_amount": 1980000,
+        "impact_bps": "101",
+        "reference_output_amount": "2000000"
+      },
+      "expected": [
+        "HIGH_PRICE_IMPACT"
+      ]
+    },
+    {
+      "id": "divergence-boundary",
+      "observation": {
+        "status": "ok",
+        "input_asset": "DEMO-A",
+        "output_asset": "DEMO-B",
+        "quoted_input_asset": "DEMO-A",
+        "quoted_output_asset": "DEMO-B",
+        "observed_ms": 10000,
+        "quote_ms": 9000,
+        "observed_slot": 1000,
+        "quote_slot": 998,
+        "input_amount": 1000000,
+        "quoted_input_amount": 1000000,
+        "output_amount": 2010000,
+        "min_output_amount": 1980000,
+        "impact_bps": "10",
+        "reference_output_amount": "2000000"
+      },
+      "expected": [
+        "PASS"
+      ]
+    },
+    {
+      "id": "divergence-high",
+      "observation": {
+        "status": "ok",
+        "input_asset": "DEMO-A",
+        "output_asset": "DEMO-B",
+        "quoted_input_asset": "DEMO-A",
+        "quoted_output_asset": "DEMO-B",
+        "observed_ms": 10000,
+        "quote_ms": 9000,
+        "observed_slot": 1000,
+        "quote_slot": 998,
+        "input_amount": 1000000,
+        "quoted_input_amount": 1000000,
+        "output_amount": 2010001,
+        "min_output_amount": 1980000,
+        "impact_bps": "10",
+        "reference_output_amount": "2000000"
+      },
+      "expected": [
+        "PRICE_DIVERGENCE"
+      ]
+    },
+    {
+      "id": "divergence-low",
+      "observation": {
+        "status": "ok",
+        "input_asset": "DEMO-A",
+        "output_asset": "DEMO-B",
+        "quoted_input_asset": "DEMO-A",
+        "quoted_output_asset": "DEMO-B",
+        "observed_ms": 10000,
+        "quote_ms": 9000,
+        "observed_slot": 1000,
+        "quote_slot": 998,
+        "input_amount": 1000000,
+        "quoted_input_amount": 1000000,
+        "output_amount": 1989999,
+        "min_output_amount": 1980000,
+        "impact_bps": "10",
+        "reference_output_amount": "2000000"
+      },
+      "expected": [
+        "PRICE_DIVERGENCE"
+      ]
+    },
+    {
+      "id": "no-route",
+      "observation": {
+        "status": "no_route",
+        "input_asset": "DEMO-A",
+        "output_asset": "DEMO-B",
+        "quoted_input_asset": "DEMO-A",
+        "quoted_output_asset": "DEMO-B",
+        "observed_ms": 10000,
+        "quote_ms": 9000,
+        "observed_slot": 1000,
+        "quote_slot": 998,
+        "input_amount": 1000000,
+        "quoted_input_amount": 1000000,
+        "output_amount": 2000000,
+        "min_output_amount": 1980000,
+        "impact_bps": "10",
+        "reference_output_amount": "2000000"
+      },
+      "expected": [
+        "NO_ROUTE"
+      ]
+    },
+    {
+      "id": "timeout",
+      "observation": {
+        "status": "timeout",
+        "input_asset": "DEMO-A",
+        "output_asset": "DEMO-B",
+        "quoted_input_asset": "DEMO-A",
+        "quoted_output_asset": "DEMO-B",
+        "observed_ms": 10000,
+        "quote_ms": 9000,
+        "observed_slot": 1000,
+        "quote_slot": 998,
+        "input_amount": 1000000,
+        "quoted_input_amount": 1000000,
+        "output_amount": 2000000,
+        "min_output_amount": 1980000,
+        "impact_bps": "10",
+        "reference_output_amount": "2000000"
+      },
+      "expected": [
+        "TIMEOUT"
+      ]
+    },
+    {
+      "id": "rate-limit",
+      "observation": {
+        "status": "rate_limited",
+        "input_asset": "DEMO-A",
+        "output_asset": "DEMO-B",
+        "quoted_input_asset": "DEMO-A",
+        "quoted_output_asset": "DEMO-B",
+        "observed_ms": 10000,
+        "quote_ms": 9000,
+        "observed_slot": 1000,
+        "quote_slot": 998,
+        "input_amount": 1000000,
+        "quoted_input_amount": 1000000,
+        "output_amount": 2000000,
+        "min_output_amount": 1980000,
+        "impact_bps": "10",
+        "reference_output_amount": "2000000"
+      },
+      "expected": [
+        "RATE_LIMITED"
+      ]
+    },
+    {
+      "id": "upstream-error",
+      "observation": {
+        "status": "error",
+        "input_asset": "DEMO-A",
+        "output_asset": "DEMO-B",
+        "quoted_input_asset": "DEMO-A",
+        "quoted_output_asset": "DEMO-B",
+        "observed_ms": 10000,
+        "quote_ms": 9000,
+        "observed_slot": 1000,
+        "quote_slot": 998,
+        "input_amount": 1000000,
+        "quoted_input_amount": 1000000,
+        "output_amount": 2000000,
+        "min_output_amount": 1980000,
+        "impact_bps": "10",
+        "reference_output_amount": "2000000"
+      },
+      "expected": [
+        "UPSTREAM_ERROR"
+      ]
+    },
+    {
+      "id": "wrong-asset",
+      "observation": {
+        "status": "ok",
+        "input_asset": "DEMO-A",
+        "output_asset": "DEMO-B",
+        "quoted_input_asset": "DEMO-A",
+        "quoted_output_asset": "DEMO-C",
+        "observed_ms": 10000,
+        "quote_ms": 9000,
+        "observed_slot": 1000,
+        "quote_slot": 998,
+        "input_amount": 1000000,
+        "quoted_input_amount": 1000000,
+        "output_amount": 2000000,
+        "min_output_amount": 1980000,
+        "impact_bps": "10",
+        "reference_output_amount": "2000000"
+      },
+      "expected": [
+        "ASSET_MISMATCH"
+      ]
+    },
+    {
+      "id": "wrong-amount",
+      "observation": {
+        "status": "ok",
+        "input_asset": "DEMO-A",
+        "output_asset": "DEMO-B",
+        "quoted_input_asset": "DEMO-A",
+        "quoted_output_asset": "DEMO-B",
+        "observed_ms": 10000,
+        "quote_ms": 9000,
+        "observed_slot": 1000,
+        "quote_slot": 998,
+        "input_amount": 1000000,
+        "quoted_input_amount": 1,
+        "output_amount": 2000000,
+        "min_output_amount": 1980000,
+        "impact_bps": "10",
+        "reference_output_amount": "2000000"
+      },
+      "expected": [
+        "AMOUNT_MISMATCH"
+      ]
+    },
+    {
+      "id": "bad-threshold",
+      "observation": {
+        "status": "ok",
+        "input_asset": "DEMO-A",
+        "output_asset": "DEMO-B",
+        "quoted_input_asset": "DEMO-A",
+        "quoted_output_asset": "DEMO-B",
+        "observed_ms": 10000,
+        "quote_ms": 9000,
+        "observed_slot": 1000,
+        "quote_slot": 998,
+        "input_amount": 1000000,
+        "quoted_input_amount": 1000000,
+        "output_amount": 2000000,
+        "min_output_amount": 2000001,
+        "impact_bps": "10",
+        "reference_output_amount": "2000000"
+      },
+      "expected": [
+        "INVALID_INPUT"
+      ]
+    },
+    {
+      "id": "multiple-failures",
+      "observation": {
+        "status": "ok",
+        "input_asset": "DEMO-A",
+        "output_asset": "DEMO-B",
+        "quoted_input_asset": "DEMO-A",
+        "quoted_output_asset": "DEMO-B",
+        "observed_ms": 10000,
+        "quote_ms": 0,
+        "observed_slot": 1000,
+        "quote_slot": 0,
+        "input_amount": 1000000,
+        "quoted_input_amount": 1000000,
+        "output_amount": 2010001,
+        "min_output_amount": 1980000,
+        "impact_bps": "120",
+        "reference_output_amount": "2000000"
+      },
+      "expected": [
+        "STALE_QUOTE",
+        "STALE_SLOT",
+        "HIGH_PRICE_IMPACT",
+        "PRICE_DIVERGENCE"
+      ]
+    }
+  ]
+}
